@@ -1,0 +1,13 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sRequiredLabels
+metadata:
+  name: deployments-con-equipo
+spec:
+  enforcementAction: warn   # cambia a "deny" cuando el equipo ya cumpla
+  match:
+    kinds:
+      - apiGroups: ["apps"]
+        kinds: ["Deployment"]
+    namespaces: ["equipo-a"]
+  parameters:
+    labels: ["equipo", "app.kubernetes.io/name"]
