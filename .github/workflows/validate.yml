@@ -1,0 +1,19 @@
+name: Validar manifiestos
+
+on:
+  pull_request:
+    paths: ["base/**", "policies/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  kubeconform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+      - name: Validar contra los esquemas de Kubernetes
+        run: ./kubeconform -strict -summary -ignore-missing-schemas base policies
