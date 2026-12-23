@@ -2,7 +2,6 @@ name: Validar manifiestos
 
 on:
   pull_request:
-    paths: ["base/**", "policies/**"]
 
 permissions:
   contents: read
